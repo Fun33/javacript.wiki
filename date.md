@@ -1,5 +1,4 @@
- 	<script>
-		            Date.prototype.yyyymmdd = function () {
+        Date.prototype.yyyymmdd = function () {
                 var mm = this.getMonth() + 1; // getMonth() is zero-based
                 var dd = this.getDate();
 
@@ -15,7 +14,12 @@
               
             var sdate =   new Date().addDays(-14).yyyymmdd();
             var edate =   new Date().yyyymmdd();
-                     
-            //document.getElementById("txtDTS").value = sdate;
-            //document.getElementById("txtDTE").value = edate;
+              
+            var isPostBack = "<%Response.Write(Page.IsPostBack);%>"; 
+       
+            if(isPostBack=="False") 
+			{        
+				document.getElementById("txtDTS").value = sdate;
+				document.getElementById("txtDTE").value = edate;
+            }
             </script>
